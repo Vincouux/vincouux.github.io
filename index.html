@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vincent Rivière</title>
+<title>Vincent Rivière — Tech Lead, AI/ML Infrastructure</title>
+<meta name="description" content="Vincent Rivière — engineering leader building real-time AI systems where latency is measured in milliseconds. Cloud inference platform behind FDA-cleared endoscopy AI at Odin Vision, and founder of Replayit.GG.">
+<meta property="og:title" content="Vincent Rivière — Tech Lead, AI/ML Infrastructure">
+<meta property="og:description" content="Engineering leader building real-time AI systems where latency is measured in milliseconds — from FDA-cleared endoscopy AI to the Replayit.GG cloud gaming platform.">
+<meta property="og:url" content="https://vincouux.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script>
+  // Compact one-page layout for the downloadable PDF. Generate with:
+  //   chrome --headless --print-to-pdf=cv.pdf "index.html?pdf=1"
+  // The live site (no ?pdf) keeps its normal, roomier layout.
+  if (location.search.indexOf('pdf') > -1) document.documentElement.classList.add('pdf');
+</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -11,7 +23,7 @@
   --bg:    #e8e8ed;
   --ink:   #0a0a0c;
   --ink2:  rgba(10,10,14,.88);
-  --ink3:  rgba(10,10,14,.52);
+  --ink3:  rgba(10,10,14,.60);
   --sep:   rgba(10,10,14,.14);
   --fill:  rgba(10,10,14,.13);
   --blue:  #0055bb;
@@ -23,7 +35,7 @@
 @media(prefers-color-scheme:dark){
   :root{
     --bg:#18181b; --ink:#f5f5f7;
-    --ink2:rgba(235,235,245,.80); --ink3:rgba(235,235,245,.45);
+    --ink2:rgba(235,235,245,.80); --ink3:rgba(235,235,245,.52);
     --sep:rgba(120,120,130,.28); --fill:rgba(140,140,150,.18); --blue:#3b9eff;
     --pill-ink: rgba(235,235,245,.65);
     --pill-bg:  rgba(140,140,150,.20);
@@ -114,7 +126,7 @@ body{background:var(--bg);font-family:var(--f);color:var(--ink);-webkit-font-smo
 /* ── Section divider row ── */
 .section-divider{
   display:flex;align-items:center;gap:14px;
-  margin:32px 0 22px;
+  margin:46px 0 14px;
 }
 .section-divider-line{flex:1;height:.5px;background:var(--sep)}
 .section-divider-label{
@@ -125,6 +137,7 @@ body{background:var(--bg);font-family:var(--f);color:var(--ink);-webkit-font-smo
 /* ── Entry ── */
 .entry{margin-bottom:26px}
 .entry:last-child{margin-bottom:0}
+.entry-exp{margin-bottom:38px}
 
 .entry-head{
   display:flex;justify-content:space-between;
@@ -133,15 +146,18 @@ body{background:var(--bg);font-family:var(--f);color:var(--ink);-webkit-font-smo
 .entry-title{
   font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink);
 }
-.entry-title a{
-  color:inherit;text-decoration:none;
-  border-bottom:.5px solid var(--sep);
-  transition:color .15s,border-color .15s;
-}
-.entry-title a:hover{color:var(--blue);border-color:var(--blue)}
 
 .entry-sub{font-size:12.5px;color:var(--ink3);letter-spacing:-.01em;margin-bottom:8px}
 .entry-date{font-size:12px;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ── Repo links under a project ── */
+.repo-links{display:flex;flex-wrap:wrap;gap:5px 16px;margin:-2px 0 9px}
+.repo-links a{
+  font-size:12px;color:var(--ink3);text-decoration:none;letter-spacing:-.01em;
+  border-bottom:.5px solid var(--sep);transition:color .15s,border-color .15s;
+  overflow-wrap:anywhere;
+}
+.repo-links a:hover{color:var(--blue);border-color:var(--blue)}
 
 ul.dots{list-style:none;margin-bottom:9px}
 ul.dots li{
@@ -156,21 +172,17 @@ ul.dots li::before{
 
 /* ── Pills ── */
 .pills{display:flex;flex-wrap:wrap;gap:5px}
+.pills-lead{margin-bottom:11px}
 .pill{
   font-size:10.5px;font-weight:500;
   color:var(--pill-ink);background:var(--pill-bg);
   padding:3px 8px;border-radius:999px;
 }
 
-/* ── Skills grid — 1 col on mobile, 3 on wider ── */
-.skills-grid{display:grid;grid-template-columns:1fr;gap:16px}
-
-@media(min-width:520px){
-  .skills-grid{grid-template-columns:1fr 1fr;gap:18px}
-}
-
-@media(min-width:760px){
-  .skills-grid{grid-template-columns:1fr 1fr 1fr;gap:18px}
+/* ── Skills — 2×2 grid on wider screens, stacked on mobile ── */
+.skills-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){
+  .skills-grid{grid-template-columns:1fr 1fr;gap:16px 24px}
 }
 
 .skill-label{
@@ -186,26 +198,15 @@ ul.dots li::before{
   border-radius:999px;letter-spacing:-.01em;
 }
 
-/* ── Toast ── */
-#toast{
-  position:fixed;bottom:28px;left:50%;
-  transform:translateX(-50%) translateY(12px);
-  background:var(--ink);color:var(--bg);
-  font-family:var(--f);font-size:13px;font-weight:500;
-  padding:8px 16px;border-radius:999px;
-  opacity:0;pointer-events:none;
-  transition:opacity .2s,transform .2s;
-  z-index:999;white-space:nowrap;
-}
-
 /* ── Print ── */
+@page{size:A4;margin:12mm 14mm}
 @media print{
   /* force light theme values regardless of system dark mode */
   :root{
     --bg:#fff;
     --ink:#0a0a0c;
     --ink2:rgba(10,10,14,.88);
-    --ink3:rgba(10,10,14,.52);
+    --ink3:rgba(10,10,14,.60);
     --sep:rgba(10,10,14,.14);
     --fill:rgba(10,10,14,.10);
     --blue:#0055bb;
@@ -225,16 +226,43 @@ ul.dots li::before{
   .avail{display:none}
   .hero-top{flex-direction:row;justify-content:space-between}
   .hero-links{flex-direction:column;align-items:flex-end;gap:7px}
-  .hero-link{color:rgba(10,10,14,.52)!important;font-size:11.5px}
-  .skills-grid{grid-template-columns:1fr 1fr 1fr}
-  .section-divider{margin:22px 0 16px}
+  .hero-link{color:rgba(10,10,14,.60)!important;font-size:11.5px}
+  .no-print{display:none!important}
+  .entry{break-inside:avoid;page-break-inside:avoid}
+  .section-divider{break-after:avoid;page-break-after:avoid}
+  .skills-grid{grid-template-columns:1fr 1fr;gap:10px 20px}
+  .section-divider{margin:30px 0 11px}
   .entry{margin-bottom:18px}
+  .entry-exp{margin-bottom:22px}
 }
+
+/* ── Compact one-page mode (download PDF): index.html?pdf=1 ── */
+html.pdf .hero{gap:8px;padding-bottom:3px}
+html.pdf .hero-name{font-size:28px}
+html.pdf .hero-sub{font-size:11.5px;margin-bottom:6px}
+html.pdf .hero-bio{font-size:11px;line-height:1.5}
+html.pdf .section-divider{margin:16px 0 8px}
+html.pdf .section-divider-label{font-size:10px}
+html.pdf .entry{margin-bottom:10px}
+html.pdf .entry-exp{margin-bottom:14px}
+html.pdf .entry-title{font-size:12.5px}
+html.pdf .entry-sub{font-size:10.5px;margin-bottom:6px}
+html.pdf .entry-date{font-size:10.5px}
+html.pdf ul.dots{margin-bottom:7px}
+html.pdf ul.dots li{font-size:11px;line-height:1.46;margin-bottom:2px;padding-left:12px}
+html.pdf ul.dots li::before{top:7.5px;width:3px;height:3px}
+html.pdf .skills-grid{gap:10px 20px}
+html.pdf .skill-label{font-size:10px;margin-bottom:5px}
+html.pdf .pills{gap:5px}
+html.pdf .pills-lead{margin-bottom:8px}
+html.pdf .pill{font-size:9.5px;padding:2px 7px}
+html.pdf .repo-links{margin:-1px 0 7px}
+html.pdf .repo-links a{font-size:10px}
+html.pdf .interests{gap:6px}
+html.pdf .interest{font-size:10.5px;padding:4px 10px}
 </style>
 </head>
 <body>
-
-<div id="toast"></div>
 
 <div class="page" id="cv-page">
 
@@ -242,21 +270,25 @@ ul.dots li::before{
     <div class="hero-top">
       <div class="hero-left">
         <h1 class="hero-name">Vincent Rivière</h1>
-        <p class="hero-sub">Tech Lead · AI/ML Infrastructure · London / Paris</p>
+        <p class="hero-sub">Tech Lead · AI/ML Infrastructure · French / English</p>
         <div class="avail"><span class="avail-dot"></span>Available · full-time remote or freelance</div>
       </div>
       <div class="hero-links">
-        <a href="https://linkedin.com/in/vincentriviere974" target="_blank" class="hero-link">
+        <a href="https://linkedin.com/in/vincentriviere974" target="_blank" rel="noopener" class="hero-link">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1A1.5 1.5 0 0 0 1 2.5v11A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 13.5 1h-11zm1.3 2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-.9 3.5h1.8V12H2.9V7zm3 0h1.7v.7c.3-.5.9-.8 1.6-.8 1.5 0 2 .9 2 2.3V12H9.5V9.5c0-.7-.2-1.1-.8-1.1-.6 0-.9.4-.9 1.1V12H5.9V7z"/></svg>
-          vincentriviere974
+          Contact on LinkedIn
         </a>
-        <a href="https://github.com/Vincouux" target="_blank" class="hero-link">
+        <a href="https://github.com/Vincouux" target="_blank" rel="noopener" class="hero-link">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 0 0-2.213 13.641c.35.064.478-.152.478-.337 0-.166-.006-.606-.01-1.19-1.947.423-2.358-.94-2.358-.94-.318-.808-.777-1.023-.777-1.023-.635-.434.048-.425.048-.425.702.049 1.071.72 1.071.72.624 1.07 1.636.76 2.036.582.063-.452.244-.761.444-.936-1.554-.177-3.188-.777-3.188-3.456 0-.763.273-1.388.72-1.878-.072-.177-.312-.888.069-1.85 0 0 .586-.188 1.92.715A6.692 6.692 0 0 1 8 4.979c.594.003 1.19.08 1.748.236 1.332-.903 1.917-.715 1.917-.715.382.962.142 1.673.07 1.85.449.49.72 1.115.72 1.878 0 2.686-1.637 3.277-3.196 3.45.251.217.475.644.475 1.298 0 .936-.009 1.69-.009 1.921 0 .187.126.405.482.337A7.001 7.001 0 0 0 8 1z"/></svg>
           Vincouux
         </a>
+        <a href="cv.pdf" download="Vincent-Riviere-CV.pdf" class="hero-link no-print">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a.75.75 0 0 1 .75.75v6.19l1.72-1.72a.75.75 0 1 1 1.06 1.06l-3 3a.75.75 0 0 1-1.06 0l-3-3a.75.75 0 0 1 1.06-1.06l1.72 1.72V2.25A.75.75 0 0 1 8 1.5zM3 11.5a.75.75 0 0 1 .75.75v.75a.25.25 0 0 0 .25.25h8a.25.25 0 0 0 .25-.25v-.75a.75.75 0 0 1 1.5 0v.75A1.75 1.75 0 0 1 12 14.75H4a1.75 1.75 0 0 1-1.75-1.75v-.75A.75.75 0 0 1 3 11.5z"/></svg>
+          Download PDF
+        </a>
       </div>
     </div>
-    <p class="hero-bio">Engineering leader with 7+ years building real-time AI systems where latency is measured in milliseconds — from the cloud inference platform behind FDA-cleared endoscopy AI at Odin Vision to Replayit.GG, the cloud gaming platform I founded. I work at the intersection of low-latency infrastructure, machine learning and product.</p>
+    <p class="hero-bio">Engineering leader with 6+ years building real-time AI systems where latency is measured in milliseconds — from the cloud inference platform behind FDA-cleared endoscopy AI at Odin Vision to Replayit.GG, the cloud gaming platform I founded, which now runs on its own.</p>
   </div>
 
   <!-- ── Education ── -->
@@ -268,9 +300,9 @@ ul.dots li::before{
   <div class="entry">
     <div class="entry-head">
       <span class="entry-title">EPITA · School of Engineering in Computer Science</span>
-      <span class="entry-date">Paris</span>
+      <span class="entry-date">2015 – 2020</span>
     </div>
-    <p class="entry-sub">Master of Science · SCIA Major — Cognitive Science & Advanced Computer Science (AI / Machine Learning)</p>
+    <p class="entry-sub">Paris, France · Master of Science · SCIA Major — Cognitive Science &amp; Advanced Computer Science (AI / Machine Learning)</p>
   </div>
 
   <!-- ── Skills ── -->
@@ -281,17 +313,26 @@ ul.dots li::before{
 
   <div class="skills-grid">
     <div>
-      <p class="skill-label">Languages</p>
+      <p class="skill-label">Programming</p>
       <div class="pills">
         <span class="pill">Python</span>
         <span class="pill">C++</span>
         <span class="pill">C</span>
-        <span class="pill">Swift</span>
         <span class="pill">JavaScript</span>
         <span class="pill">SQL</span>
-        <span class="pill">HTML / CSS</span>
         <span class="pill">CUDA</span>
-        <span class="pill">WebAssembly</span>
+        <span class="pill">Swift</span>
+      </div>
+    </div>
+    <div>
+      <p class="skill-label">ML &amp; Real-time</p>
+      <div class="pills">
+        <span class="pill">Real-time Inference</span>
+        <span class="pill">Low Latency</span>
+        <span class="pill">Triton</span>
+        <span class="pill">TensorRT</span>
+        <span class="pill">PyTorch</span>
+        <span class="pill">Computer Vision</span>
       </div>
     </div>
     <div>
@@ -301,29 +342,20 @@ ul.dots li::before{
         <span class="pill">AWS</span>
         <span class="pill">Kubernetes</span>
         <span class="pill">Helm</span>
-        <span class="pill">Docker</span>
-        <span class="pill">Compose</span>
+        <span class="pill">Docker Compose</span>
         <span class="pill">GitLab CI</span>
+        <span class="pill">Linux</span>
+      </div>
+    </div>
+    <div>
+      <p class="skill-label">Services</p>
+      <div class="pills">
         <span class="pill">PostgreSQL</span>
         <span class="pill">Redis</span>
         <span class="pill">Pulsar</span>
         <span class="pill">Prometheus</span>
         <span class="pill">Grafana</span>
         <span class="pill">FFmpeg</span>
-        <span class="pill">Linux</span>
-      </div>
-    </div>
-    <div>
-      <p class="skill-label">Expertise</p>
-      <div class="pills">
-        <span class="pill">Architecture</span>
-        <span class="pill">Real-time Inference</span>
-        <span class="pill">Low Latency</span>
-        <span class="pill">Scale</span>
-        <span class="pill">Triton</span>
-        <span class="pill">TensorRT</span>
-        <span class="pill">PyTorch</span>
-        <span class="pill">Team Lead</span>
       </div>
     </div>
   </div>
@@ -334,55 +366,56 @@ ul.dots li::before{
     <span class="section-divider-line"></span>
   </div>
 
-  <div class="entry">
+  <div class="entry entry-exp">
     <div class="entry-head">
       <span class="entry-title">Replayit.GG</span>
       <span class="entry-date">2024 – Present</span>
     </div>
-    <p class="entry-sub">Founder · Remote · Started nights &amp; weekends alongside Odin Vision</p>
-    <ul class="dots">
-      <li>Browser-based cloud gaming platform that streams game replays on demand — no client install, no download — grown to 50,000 monthly active users across League of Legends, Counter-Strike 2 and Teamfight Tactics.</li>
-      <li>Runs on a hybrid cloud and on-premise GPU fleet, engineered to run many concurrent real-time game sessions per machine at low cost — each session drives a real game client, streamed as low-latency live video to any browser, with full replay controls (pause, rewind, skip, camera POV) and MP4 export.</li>
-      <li>Recording at scale with automatic post-game highlights — thousands of clips generated daily (100,000+ to date) and delivered straight to players' Discord communities.</li>
-      <li>Grew into a B2B product with a documented public API, now serving 3 integration partners.</li>
-    </ul>
-    <div class="pills">
+    <p class="entry-sub">Remote · Founder</p>
+    <div class="pills pills-lead">
       <span class="pill">Hybrid GPU Fleet</span>
       <span class="pill">HLS</span>
       <span class="pill">FFmpeg</span>
-      <span class="pill">Low Latency</span>
       <span class="pill">Public API</span>
       <span class="pill">Game APIs</span>
       <span class="pill">Python</span>
-      <span class="pill">Docker</span>
-      <span class="pill">Compose</span>
+      <span class="pill">Docker Compose</span>
     </div>
+    <ul class="dots">
+      <li>As a solo founder, founded and built a browser-based cloud gaming platform that streams game replays on demand — no install, no download — grown to 50,000 monthly active users across League of Legends, Counter-Strike 2 and Teamfight Tactics.</li>
+      <li>Designed a hybrid cloud and on-premise GPU fleet — using GPU partitioning and passthrough to run 5 concurrent game sessions per GPU, driving cost down to ~€0.016 per 30-minute session. Each session drives a real game client, streamed over HLS to any browser with full replay controls (pause, rewind, skip, camera POV) and MP4 export.</li>
+      <li>Built automated recording and post-game highlights — thousands of clips a day, 100,000+ to date — delivered straight to players' Discord communities.</li>
+      <li>Turned it into a B2B product with a documented public API, now serving 3 integration partners.</li>
+      <li>Now largely self-running: a few hours a month of support and bug fixes.</li>
+    </ul>
   </div>
 
-  <div class="entry">
+  <div class="entry entry-exp">
     <div class="entry-head">
       <span class="entry-title">Odin Vision <span style="font-weight:400;color:var(--ink3)">acquired by Olympus (2023)</span></span>
       <span class="entry-date">2020 – 2026</span>
     </div>
-    <p class="entry-sub">Tech Lead & Key Expert · London, UK · Early Joiner</p>
-    <ul class="dots">
-      <li>Built the cloud-AI inference platform for CE-marked and FDA-cleared endoscopy devices, with real-time polyp detection, dysplasia analysis and IBD scoring overlaid on the clinician's live feed — deployed across several hundred hospitals.</li>
-      <li>Engineered the real-time inference round-trip: the endoscopy video stream reaches cloud GPU inference and AI detections return to overlay on the clinician's live feed, end to end in under 40 ms.</li>
-      <li>Architected the platform for high concurrency and validated it under load to 1,000 simultaneous procedures, sustaining tens of thousands of inferences per second, backed by a billion-entry audit database.</li>
-      <li>Led a team of 4 software engineers — technical direction, architecture and delivery — and ran the hiring that built it.</li>
-      <li>Drove post-acquisition alignment with Olympus's global endoscopy roadmap.</li>
-    </ul>
-    <div class="pills">
+    <p class="entry-sub">London, UK · Tech Lead &amp; Key Expert · Joined as 6th employee</p>
+    <div class="pills pills-lead">
       <span class="pill">Real-time Inference</span>
       <span class="pill">&lt; 40ms Latency</span>
+      <span class="pill">DALI</span>
       <span class="pill">Computer Vision</span>
       <span class="pill">Medical AI</span>
       <span class="pill">Python</span>
       <span class="pill">Triton</span>
+      <span class="pill">Dynamic Batching</span>
       <span class="pill">TensorRT</span>
       <span class="pill">Kubernetes</span>
       <span class="pill">AWS</span>
     </div>
+    <ul class="dots">
+      <li>Built the cloud-AI inference platform for CE-marked and FDA-cleared endoscopy devices, with real-time polyp detection, dysplasia analysis and IBD scoring overlaid on the clinician's live feed — deployed across several hundred hospitals.</li>
+      <li>Engineered the real-time inference round-trip as a zero-copy GPU pipeline on NVIDIA DALI and Triton with dynamic batching — from the endoscopy stream to AI overlays on the clinician's live feed in under 40 ms end to end.</li>
+      <li>Architected the platform for high concurrency and load-tested it to 1,000 concurrent procedures, sustaining 50,000 inferences per second and a matching rate of writes to a prediction store that now holds over a billion entries.</li>
+      <li>Led a team of 4 software engineers — technical direction, architecture and delivery — and ran the hiring that built it.</li>
+      <li>Led delivery of the Olympus-defined roadmap milestones after the acquisition, including integration with Olympus's endoscopy systems.</li>
+    </ul>
   </div>
 
   <!-- ── Projects ── -->
@@ -396,41 +429,17 @@ ul.dots li::before{
       <span class="entry-title">Machine Learning Framework & GPU Programming</span>
       <span class="entry-date">EPITA · 2019</span>
     </div>
-    <ul class="dots">
-      <li>Deep learning framework in C++ and CUDA built entirely from scratch, from arithmetic primitives and memory management up to autodiff, layer abstractions and a training interface. No external library at any level.</li>
-    </ul>
-    <div class="pills">
+    <div class="pills pills-lead">
       <span class="pill">C++</span>
       <span class="pill">CUDA</span>
       <span class="pill">GPU</span>
     </div>
-  </div>
-
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-title">News Broadcast Segmentation</span>
-      <span class="entry-date">EPITA · 2020</span>
-    </div>
     <ul class="dots">
-      <li>Automatic detection and segmentation of story segments within French TV news broadcasts.</li>
+      <li>Deep learning framework in C++ and CUDA built entirely from scratch, from arithmetic primitives and memory management up to autodiff, layer abstractions and a training interface. No external library at any level.</li>
     </ul>
-    <div class="pills">
-      <span class="pill">Python</span>
-      <span class="pill">Computer Vision</span>
-      <span class="pill">NLP</span>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-title">42sh · Unix Shell from Scratch</span>
-      <span class="entry-date">EPITA · 2018</span>
-    </div>
-    <ul class="dots">
-      <li>POSIX-compliant shell in C — lexer, parser, AST, builtins, pipes, redirections, job control.</li>
-    </ul>
-    <div class="pills">
-      <span class="pill">C</span><span class="pill">POSIX</span><span class="pill">Systems</span>
+    <div class="repo-links">
+      <a href="https://github.com/Vincouux/CUDA-Neural-Network" target="_blank" rel="noopener">github.com/Vincouux/CUDA-Neural-Network ↗</a>
+      <a href="https://github.com/Vincouux/My-Linear-Algebra-Cuda" target="_blank" rel="noopener">github.com/Vincouux/My-Linear-Algebra-Cuda ↗</a>
     </div>
   </div>
 
@@ -443,26 +452,10 @@ ul.dots li::before{
   <div class="interests">
     <span class="interest">🎮 Video Games</span>
     <span class="interest">🎾 Tennis & Padel</span>
-    <span class="interest">💻 Computer Science</span>
-    <span class="interest">📰 News & Current Events</span>
+    <span class="interest">✈️ Scale Modeling</span>
   </div>
 
 </div><!-- /page -->
 
-<script>
-function copyToClip(text, msg) {
-  navigator.clipboard.writeText(text).then(() => {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.opacity = '1';
-    t.style.transform = 'translateX(-50%) translateY(0)';
-    clearTimeout(t._t);
-    t._t = setTimeout(() => {
-      t.style.opacity = '0';
-      t.style.transform = 'translateX(-50%) translateY(12px)';
-    }, 1600);
-  });
-}
-</script>
 </body>
 </html>
